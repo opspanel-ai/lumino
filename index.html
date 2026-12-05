@@ -69,12 +69,12 @@ a:hover{text-decoration-thickness:2px}
   font-size:clamp(15px,1.9vw,17px);color:var(--ink);
 }
 
-/* 工程線は紙の端で切らない。相談から運用まで切れずに続くことが、この事業そのものだから。 */
+/* 工程線。相談から運用まで切れずに 1 本で続くことが、この事業そのもの。 */
 .flow{margin:clamp(44px,7vw,80px) 0 0}
 .flow-line{position:relative;height:calc(var(--unit)*7)}
 .flow-line::before{
-  content:"";position:absolute;top:50%;height:2px;background:var(--indigo);
-  left:calc(50% - 50vw);width:100vw;transform-origin:left center;
+  content:"";position:absolute;top:50%;left:0;right:0;height:2px;
+  background:var(--indigo);transform-origin:left center;
 }
 .flow-stops{
   list-style:none;margin:0;padding:0;

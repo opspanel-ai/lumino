@@ -6,6 +6,7 @@
 <title>LUMINO｜好光 楓 — ITコンサルティング・システム導入・運用支援（大阪）</title>
 <meta name="description" content="LUMINO（代表 好光 楓）。ITコンサルティング、情報システムの導入・運用支援、IT活用の助言と業務改善支援。大阪市港区。相談から運用まで同じ担当が通して見ます。">
 <meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#fdfdfc">
 <meta property="og:type" content="website">
 <meta property="og:title" content="LUMINO｜好光 楓">
 <meta property="og:description" content="ITコンサルティング、情報システムの導入・運用支援、IT活用の助言と業務改善支援。大阪市港区。">
@@ -17,17 +18,20 @@
 :root{
   --ink:#14161a;
   --ink-2:#4a525c;
-  --rule:#d8dde3;
+  --rule:#d4dae1;
   --grid:#e9edf2;
   --grid-major:#dde3ea;
   --paper:#fdfdfc;
   --indigo:#1f3a93;
+  --indigo-ink:#16296a;
   --unit:8px;
   --mincho:"Zen Old Mincho",serif;
   --gothic:"Noto Sans JP",sans-serif;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
 /* 方眼紙そのもの。8px の細目に 40px ごとの太目が重なる、業務を書き出すときの紙。 */
 body{
   margin:0;
@@ -45,58 +49,69 @@ body{
 }
 ::selection{background:var(--indigo);color:#fff}
 :focus-visible{outline:2px solid var(--indigo);outline-offset:3px}
-a{color:var(--indigo);text-underline-offset:.25em;text-decoration-thickness:1px}
+a{color:var(--indigo-ink);text-underline-offset:.25em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
 
-.sheet{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
-.rule{border:0;border-top:1px solid var(--rule);margin:0}
+.sheet{max-width:1060px;margin:0 auto;padding:0 clamp(24px,5vw,56px)}
+hr.rule{border:0;border-top:1px solid var(--rule);margin:0}
+h2.head{
+  font-family:var(--mincho);font-weight:600;font-size:clamp(15px,1.8vw,17px);
+  letter-spacing:.32em;margin:0 0 calc(var(--unit)*4);color:var(--ink);
+}
 
-/* ── 工程線（この紙の骨格） ───────────────────────── */
-.masthead{padding:clamp(56px,9vw,112px) 0 clamp(40px,6vw,72px)}
+/* ── 名前と工程 ───────────────────────────── */
+.masthead{padding:clamp(56px,9vw,116px) 0 clamp(44px,6vw,76px)}
 .name{
   font-family:var(--mincho);font-weight:900;
-  font-size:clamp(40px,8.5vw,84px);line-height:1.04;letter-spacing:.06em;
-  margin:0;
+  font-size:clamp(44px,9vw,92px);line-height:1.02;letter-spacing:.07em;margin:0;
 }
 .who{
   font-family:var(--mincho);font-weight:600;
-  font-size:clamp(17px,2.6vw,23px);letter-spacing:.22em;
-  margin:calc(var(--unit)*2) 0 0;color:var(--ink);
+  font-size:clamp(17px,2.6vw,23px);letter-spacing:.24em;
+  margin:calc(var(--unit)*2) 0 0;
 }
-.who .ruby{font-family:var(--gothic);font-size:13px;letter-spacing:.14em;color:var(--ink-2);margin-left:1em}
+.who .ruby{font-family:var(--gothic);font-size:13px;letter-spacing:.14em;color:var(--ink-2);margin-left:1.2em}
 .lede{
-  margin:calc(var(--unit)*3) 0 0;max-width:34em;
-  font-size:clamp(15px,1.9vw,17px);color:var(--ink);
+  margin:calc(var(--unit)*3) 0 0;max-width:33em;
+  font-size:clamp(15px,1.9vw,17px);
 }
+.lede strong{font-weight:700}
 
-/* 工程線。相談から運用まで切れずに 1 本で続くことが、この事業そのもの。 */
-.flow{margin:clamp(44px,7vw,80px) 0 0}
+.flow{margin:clamp(48px,7vw,84px) 0 0}
 .flow-line{position:relative;height:calc(var(--unit)*7)}
 .flow-line::before{
   content:"";position:absolute;top:50%;left:0;right:0;height:2px;
   background:var(--indigo);transform-origin:left center;
 }
-.flow-stops{
-  list-style:none;margin:0;padding:0;
-  display:grid;grid-template-columns:repeat(4,1fr);
-}
-.flow-line .stop-mark{
+.flow-line .tick{
   position:absolute;top:50%;width:2px;height:calc(var(--unit)*3);
   background:var(--indigo);transform:translateY(-50%);
 }
-.stop{padding-right:calc(var(--unit)*3)}
-.stop h2{
+.flow-stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.stop{padding-right:calc(var(--unit)*4)}
+.stop h3{
   font-family:var(--mincho);font-weight:600;font-size:clamp(17px,2.2vw,21px);
-  letter-spacing:.14em;margin:calc(var(--unit)*2) 0 0;
+  letter-spacing:.16em;margin:calc(var(--unit)*2) 0 0;
 }
 .stop p{margin:calc(var(--unit)*1) 0 0;font-size:14px;line-height:1.85;color:var(--ink-2)}
 
-/* ── 事実の欄 ─────────────────────────────── */
-.facts{padding:clamp(48px,7vw,88px) 0}
-.facts h2,.contact h2{
-  font-family:var(--mincho);font-weight:600;font-size:17px;letter-spacing:.3em;
-  margin:0 0 calc(var(--unit)*3);
+/* ── こんな相談 ───────────────────────────── */
+.cases{padding:clamp(44px,5.5vw,72px) 0}
+.case-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.case-list li{
+  display:grid;grid-template-columns:auto 1fr;gap:0 calc(var(--unit)*3);
+  align-items:baseline;
+  padding:calc(var(--unit)*2.5) 0 calc(var(--unit)*3);
+  border-bottom:1px solid var(--rule);
+  font-size:clamp(15px,1.9vw,17px);
 }
+.case-list .mark{
+  width:calc(var(--unit)*2);height:2px;background:var(--indigo);
+  transform:translateY(-.4em);
+}
+
+/* ── 事業者情報 ───────────────────────────── */
+.facts{padding:clamp(44px,5.5vw,72px) 0}
 .table{border-top:1px solid var(--rule)}
 .row{
   display:grid;grid-template-columns:11em 1fr;gap:0 calc(var(--unit)*4);
@@ -106,30 +121,67 @@ a:hover{text-decoration-thickness:2px}
 .row dd{margin:0;font-size:15px}
 .row dd small{display:block;font-size:13px;color:var(--ink-2);margin-top:calc(var(--unit)*.5)}
 
-/* ── 連絡先 ─────────────────────────────── */
-.contact{padding:0 0 clamp(48px,7vw,88px)}
+/* ── 問い合わせ ───────────────────────────── */
+.contact{padding:clamp(44px,5.5vw,72px) 0 clamp(36px,5vw,60px)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:0 calc(var(--unit)*8);align-items:start}
+.contact-grid form{border-left:1px solid var(--rule);padding-left:calc(var(--unit)*8)}
+.tel-block p.note{margin:calc(var(--unit)*2) 0 0;font-size:14px;color:var(--ink-2);max-width:22em}
 .tel{
-  display:inline-flex;align-items:baseline;gap:calc(var(--unit)*1.5);
-  font-family:var(--mincho);font-weight:600;
-  font-size:clamp(28px,5.4vw,44px);letter-spacing:.04em;
-  color:var(--indigo);text-decoration:none;
+  display:inline-block;font-family:var(--mincho);font-weight:600;
+  font-size:clamp(28px,4.4vw,40px);letter-spacing:.04em;
+  color:var(--indigo-ink);text-decoration:none;
   border-bottom:2px solid var(--indigo);padding-bottom:calc(var(--unit)*.5);
   font-variant-numeric:tabular-nums;
 }
-.tel:hover{background:var(--indigo);color:#fff;border-bottom-color:var(--ink)}
-.tel .hours{font-family:var(--gothic);font-size:13px;letter-spacing:.14em;color:var(--ink-2);white-space:nowrap}
-.tel:hover .hours{color:#fff}
-.contact p{margin:calc(var(--unit)*2) 0 0;font-size:14px;color:var(--ink-2)}
+.tel:hover,.tel:focus-visible{background:var(--indigo);color:#fff}
 
-footer{padding:calc(var(--unit)*3) 0 calc(var(--unit)*5);font-size:13px;color:var(--ink-2);letter-spacing:.08em}
+/* 欄は箱で囲わない。方眼に引いた 1 本の罫の上に書く。 */
+.field{margin:0 0 calc(var(--unit)*3)}
+.field label{display:block;font-size:13px;letter-spacing:.18em;color:var(--ink-2);font-weight:500}
+.field label .req{color:var(--indigo);margin-left:.5em;letter-spacing:0}
+.field input,.field textarea{
+  width:100%;margin-top:calc(var(--unit)*.5);
+  font:inherit;font-size:16px;color:var(--ink);
+  background:transparent;border:0;border-bottom:1px solid var(--rule);
+  border-radius:0;padding:calc(var(--unit)*1) 0;
+  transition:border-color .15s ease;
+}
+.field textarea{resize:vertical;min-height:calc(var(--unit)*11);line-height:1.8}
+.field input:focus,.field textarea:focus{outline:none;border-bottom-color:var(--indigo);border-bottom-width:2px}
+.field input::placeholder,.field textarea::placeholder{color:#97a0ab}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
+.send{
+  font:inherit;font-weight:700;font-size:15px;letter-spacing:.2em;
+  color:#fff;background:var(--indigo);border:2px solid var(--indigo);
+  border-radius:0;padding:calc(var(--unit)*1.75) calc(var(--unit)*5);
+  cursor:pointer;transition:background .15s ease,color .15s ease;
+}
+.send:hover:not(:disabled){background:var(--indigo-ink);border-color:var(--indigo-ink)}
+.send:disabled{cursor:progress;opacity:.55}
+.form-foot{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--unit)*2) calc(var(--unit)*3);margin-top:calc(var(--unit)*1)}
+.status{font-size:14px;line-height:1.7}
+.status.ok{color:var(--indigo-ink);font-weight:500}
+.status.ng{color:#a3282d}
+.sent{border-left:2px solid var(--indigo);padding:calc(var(--unit)*2) 0 calc(var(--unit)*2) calc(var(--unit)*3)}
+.sent h3{font-family:var(--mincho);font-weight:600;font-size:19px;letter-spacing:.14em;margin:0}
+.sent p{margin:calc(var(--unit)*1) 0 0;font-size:14px;color:var(--ink-2)}
+
+footer{padding:calc(var(--unit)*4) 0 calc(var(--unit)*6);font-size:13px;color:var(--ink-2);letter-spacing:.1em}
+
+@media (max-width:860px){
+  .contact-grid{grid-template-columns:1fr;gap:calc(var(--unit)*5) 0}
+  .contact-grid form{border-left:0;padding-left:0}
+}
 @media (max-width:720px){
-  .flow-stops{grid-template-columns:1fr;gap:0}
+  .flow-stops{grid-template-columns:1fr}
   .flow-line{display:none}
   .stop{padding:0 0 calc(var(--unit)*3) calc(var(--unit)*3);border-left:2px solid var(--indigo);position:relative}
-  .stop::before{content:"";position:absolute;left:-2px;top:calc(var(--unit)*2.5);width:calc(var(--unit)*2);height:2px;background:var(--indigo)}
+  .stop::before{content:"";position:absolute;left:0;top:calc(var(--unit)*2.5);width:calc(var(--unit)*2);height:2px;background:var(--indigo)}
   .stop:last-child{padding-bottom:0}
+  .stop h3{margin-top:0}
   .row{grid-template-columns:1fr;gap:calc(var(--unit)*.5) 0}
+  .case-list li{gap:0 calc(var(--unit)*2)}
 }
 
 @media (prefers-reduced-motion:no-preference){
@@ -142,13 +194,10 @@ footer{padding:calc(var(--unit)*3) 0 calc(var(--unit)*5);font-size:13px;color:va
   @keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
   @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 }
-@media (max-width:720px) and (prefers-reduced-motion:no-preference){
-  @keyframes draw{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-  .flow-line::before{transform-origin:top center}
-}
 @media print{
   body{background:#fff}
   .tel{color:#000;border-bottom-color:#000}
+  form{display:none}
 }
 </style>
 </head>
@@ -157,30 +206,30 @@ footer{padding:calc(var(--unit)*3) 0 calc(var(--unit)*5);font-size:13px;color:va
 <header class="masthead sheet">
   <h1 class="name">LUMINO</h1>
   <p class="who">好光　楓<span class="ruby">よしみつ かえで</span></p>
-  <p class="lede">ITコンサルティング業務、情報システムの導入・運用支援、IT活用に関する助言及び業務改善支援を行っています。相談から運用まで、同じ担当が通して見ます。</p>
+  <p class="lede">ITコンサルティング業務、情報システムの導入・運用支援、IT活用に関する助言及び業務改善支援を行っています。<strong>相談から運用まで、同じ担当が通して見ます。</strong></p>
 
   <div class="flow">
     <div class="flow-line" aria-hidden="true">
-      <span class="stop-mark" style="left:0"></span>
-      <span class="stop-mark" style="left:25%"></span>
-      <span class="stop-mark" style="left:50%"></span>
-      <span class="stop-mark" style="left:75%"></span>
+      <span class="tick" style="left:0"></span>
+      <span class="tick" style="left:25%"></span>
+      <span class="tick" style="left:50%"></span>
+      <span class="tick" style="left:75%"></span>
     </div>
     <ol class="flow-stops">
       <li class="stop">
-        <h2>相談</h2>
+        <h3>相談</h3>
         <p>いま何に困っているのかを、業務の側から聞き取ります。IT で解くべきかどうかの判断もここに含みます。</p>
       </li>
       <li class="stop">
-        <h2>設計</h2>
+        <h3>設計</h3>
         <p>現行業務を棚卸しし、手順と役割を引き直します。どの範囲をシステムに任せるかを決めます。</p>
       </li>
       <li class="stop">
-        <h2>導入</h2>
+        <h3>導入</h3>
         <p>システムの選定から初期設定、既存データの移行、社内への定着までを見ます。</p>
       </li>
       <li class="stop">
-        <h2>運用</h2>
+        <h3>運用</h3>
         <p>入れて終わりにしません。月次の相談窓口として、使われ方の確認と改善を続けます。</p>
       </li>
     </ol>
@@ -189,8 +238,20 @@ footer{padding:calc(var(--unit)*3) 0 calc(var(--unit)*5);font-size:13px;color:va
 
 <hr class="rule">
 
+<section class="cases sheet">
+  <h2 class="head">こんなご相談</h2>
+  <ul class="case-list">
+    <li><span class="mark" aria-hidden="true"></span><span>社内の手作業が増えてきたが、どこから手を付ければいいか分からない。</span></li>
+    <li><span class="mark" aria-hidden="true"></span><span>システムを入れたい。選び方と進め方を一緒に考えてほしい。</span></li>
+    <li><span class="mark" aria-hidden="true"></span><span>導入したツールが使われていない。定着まで見てほしい。</span></li>
+    <li><span class="mark" aria-hidden="true"></span><span>社内に IT の分かる人がいない。相談できる相手がほしい。</span></li>
+  </ul>
+</section>
+
+<hr class="rule">
+
 <section class="facts sheet">
-  <h2>事業者情報</h2>
+  <h2 class="head">事業者情報</h2>
   <dl class="table">
     <div class="row"><dt>屋号</dt><dd>LUMINO</dd></div>
     <div class="row"><dt>代表</dt><dd>好光　楓</dd></div>
@@ -200,15 +261,93 @@ footer{padding:calc(var(--unit)*3) 0 calc(var(--unit)*5);font-size:13px;color:va
   </dl>
 </section>
 
-<section class="contact sheet">
-  <h2>お問い合わせ</h2>
-  <a class="tel" href="tel:08056621261">080-5662-1261</a>
-  <p>お電話がつながらないときは、社名とご用件をお残しください。折り返しご連絡します。</p>
+<hr class="rule">
+
+<section class="contact sheet" id="contact">
+  <h2 class="head">お問い合わせ</h2>
+  <div class="contact-grid">
+    <div class="tel-block">
+      <a class="tel" href="tel:08056621261">080-5662-1261</a>
+      <p class="note">お急ぎの場合はお電話ください。つながらないときは、社名とご用件をお残しいただければ折り返します。</p>
+    </div>
+
+    <form id="inquiry" novalidate>
+      <div class="field">
+        <label for="f-name">お名前<span class="req">必須</span></label>
+        <input id="f-name" name="name" type="text" autocomplete="name" maxlength="60" required>
+      </div>
+      <div class="field">
+        <label for="f-company">会社名</label>
+        <input id="f-company" name="company" type="text" autocomplete="organization" maxlength="80">
+      </div>
+      <div class="field">
+        <label for="f-contact">返信先（メールまたは電話番号）<span class="req">必須</span></label>
+        <input id="f-contact" name="contact" type="text" autocomplete="email" maxlength="120" required>
+      </div>
+      <div class="field">
+        <label for="f-message">ご用件<span class="req">必須</span></label>
+        <textarea id="f-message" name="message" rows="5" maxlength="2000" required></textarea>
+      </div>
+      <div class="trap" aria-hidden="true"><label for="f-website">サイト</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <div class="form-foot">
+        <button class="send" type="submit">送信する</button>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
 </section>
 
 <hr class="rule">
 
 <footer class="sheet">LUMINO　好光　楓</footer>
+
+<script>
+(function () {
+  var ENDPOINT = "https://desktop-oec2fhh.taild070da.ts.net/api/inquiry";
+  var form = document.getElementById("inquiry");
+  var status = document.getElementById("status");
+  var button = form.querySelector(".send");
+
+  function say(text, kind) {
+    status.textContent = text;
+    status.className = "status" + (kind ? " " + kind : "");
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var data = {};
+    new FormData(form).forEach(function (value, key) { data[key] = String(value); });
+
+    if (!data.name || !data.contact || !data.message) {
+      say("お名前・返信先・ご用件を入れてください。", "ng");
+      return;
+    }
+
+    button.disabled = true;
+    say("送信しています…");
+
+    fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(data),
+    })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (body) {
+          if (!res.ok) throw new Error(body.error || "送信できませんでした。");
+          form.outerHTML =
+            '<div class="sent"><h3>送信しました</h3>' +
+            '<p>内容を確認のうえ、いただいた返信先へご連絡します。お急ぎの場合は 080-5662-1261 までお電話ください。</p></div>';
+        });
+      })
+      .catch(function (err) {
+        button.disabled = false;
+        say(err.message === "Failed to fetch"
+          ? "いま送信を受け付けられません。お手数ですが 080-5662-1261 までお電話ください。"
+          : err.message, "ng");
+      });
+  });
+})();
+</script>
 
 </body>
 </html>
